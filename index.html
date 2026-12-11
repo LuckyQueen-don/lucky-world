@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#270e33"><title>Lucky World · Зал автоматов</title>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#270e33"><title>Lucky World · Игровой зал</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#ffe9ef;background:radial-gradient(ellipse at 20% 35%,#4b204d,transparent 50%),#200d2b;font:16px Roboto,Arial,sans-serif;min-height:100vh}header,main{width:min(920px,92%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid #714465}header strong{font:italic bold 25px Georgia;color:#ffbed9}header small{color:#ebc8df}main{padding:clamp(32px,7vw,80px) 0;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:7%}h1{font:italic  clamp(42px,7vw,76px)/.99 Georgia;margin:8px 0 20px;color:#ffcbe1}p{line-height:1.5;color:#efd4e5}.cabinet{background:linear-gradient(140deg,#a04585,#5a285d 46%,#44214c);padding:clamp(16px,4vw,32px);border:2px solid #db8cb4;border-radius:32px;box-shadow:inset 0 0 0 5px #582750,0 18px 40px #14071c}.sign{text-align:center;letter-spacing:.16em;text-transform:uppercase;color:#ffe09c;font:bold 18px Georgia;margin:6px 0 18px}.wheels{display:flex;gap:4px;border:6px solid #31182f;background:#31182f;border-radius:18px;overflow:hidden}.wheel{flex:1;text-align:center;padding:20px 0;background:linear-gradient(#deacbb,#fff5dc 40%,#ffeccc 63%,#dba0b1);color:#a12567;font:bold clamp(38px,8vw,64px) Georgia;text-shadow:0 2px white}.busy .wheel{animation:roll .16s linear infinite alternate}@keyframes roll{to{filter:blur(2px);transform:translateY(3px)}}@media(prefers-reduced-motion:reduce){.busy .wheel{animation:none}}.readout{display:flex;justify-content:space-between;align-items:center;margin:18px 0;color:#ffdeef}.readout b{color:#ffe5a2;font-size:24px}button{font:inherit;cursor:pointer}#spin{background:linear-gradient(#ffe2a1,#f5b973);color:#422035;border:1px solid #ffe5ae;border-radius:14px;width:100%;padding:14px;font-weight:800;box-shadow:0 4px #9d5768}#spin:disabled{opacity:.75}#result{text-align:center;min-height:1.5em;margin:14px 0 0;font-size:14px;color:white}details{margin-top:24px;border-top:1px solid #925673;padding-top:16px;font-size:14px}summary{cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:3px}@media(max-width:680px){main{display:block;padding:30px 0}h1{font-size:46px}h1 br{display:none}.intro p{margin:0 0 24px}.wheel{font-size:50px}}
 
@@ -16,20 +16,23 @@ h2{font:italic 38px Georgia;margin:0;color:#ffe4c4}.cabinet[data-theme="gem"]{ba
 .sign{letter-spacing:.12em}.busy .wheel{animation:none}.busy .moving{animation:roll .12s linear infinite alternate}summary{padding:8px 0;min-height:44px}
 @media(max-width:680px){main{padding-top:22px}.games{gap:7px;margin-bottom:18px}.game{padding:12px 8px;min-height:118px;border-radius:12px}.game span{font-size:29px}.game strong{font-size:16px;line-height:1.1}.game small{display:none}.stage{display:block;padding-top:16px}h2{font-size:29px}.stage p{margin:6px 0 16px}.cabinet #result{margin:12px 0 0}.cabinet .sign{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.busy .moving{animation:none}}
-</style>
+[hidden]{display:none!important}#face{white-space:pre-line;text-align:center;background:radial-gradient(ellipse at top,#346d59,#103a30);border:2px solid #b7966d;border-radius:17px;color:#fff4db;padding:24px 10px;font:700 24px/1.5 Georgia}#choices{display:flex;gap:8px;margin-top:12px}#choices button{flex:1;min-height:44px;border-radius:12px;color:#ffefcf;border:1px solid #a8758a;background:#342333}#choices [aria-pressed=true]{background:#71405e;border-color:#ffe1a3}.game[data-game=roulette]{--glow:#208268}.game[data-game=blackjack]{--glow:#af6444}.game[data-game=dice]{--glow:#4278a8}</style>
 <header><strong>Lucky World</strong><small>Демо-казино</small></header>
-<main><h1>Зал автоматов</h1><div class="games" role="group" aria-label="Выбор автомата"></div>
-<div class="stage"><section><h2 id="title"></h2><p id="description"></p></section><section class="cabinet" aria-label="Игровой автомат"><div class="sign" aria-hidden="true"></div>
+<main><h1>Игровой зал</h1><div class="games" role="group" aria-label="Выбор игры"></div>
+<div class="stage"><section><h2 id="title"></h2><p id="description"></p></section><section class="cabinet" aria-label="Игровая зона"><div class="sign" aria-hidden="true"></div>
 <div class="wheels" aria-label="Барабаны"><span class="wheel">🍒</span><span class="wheel">7</span><span class="wheel">🍋</span></div>
-<div class="readout"><span>Демо-монеты</span><b id="balance"></b></div>
+<div id="table" hidden><div id="face"></div><div id="choices"></div></div><div class="readout"><span>Демо-монеты</span><b id="balance"></b></div>
 <button id="spin" type="button">Крутить за 10</button><p id="result" role="status">Автомат готов</p>
-<details><summary>Правила игры</summary><p id="rules"></p><p>Вращение стоит 10 демо-монет. Баланс общий для всех игр. Когда останется меньше 10 монет, можно бесплатно начать заново. Покупок и денежных выплат нет.</p></details></section></div></main>
+<details><summary>Правила игры</summary><p id="rules"></p><p>Раунд стоит 10 демо-монет. Баланс общий для всех игр. Когда останется меньше 10 монет, можно бесплатно начать заново. Покупок и денежных выплат нет.</p></details></section></div></main>
 <script>
 
 const games={
   cherry:{title:'Вишнёвый клуб',icon:'🍒',tag:'Фруктовая классика',description:'Ищи пары фруктов и три золотые семёрки.',symbols:['🍒','🍋','🔔','7'],names:['вишня','лимон','колокол','семёрка'],rules:'Любая пара даёт 12 монет, три одинаковых символа — 50, три семёрки — 100. За одно вращение начисляется одна награда.',award:cherryAward},
   gem:{title:'Сейф самоцветов',icon:'💎',tag:'Охота за ключами',description:'Каждый золотой ключ открывает часть сейфа. Собери три ключа за одно вращение.',symbols:['🔑','💎','🔷','🔒'],names:['ключ','бриллиант','сапфир','замок'],rules:'Один ключ даёт 10 монет, два — 30, три — 100. Остальные символы награды не дают.',award:picks=>[0,10,30,100][picks.filter(n=>n===0).length]},
-  moon:{title:'Лунная ночь',icon:'🌙',tag:'Небесные сочетания',description:'Собери луну, звезду и комету в любом порядке или поймай три луны.',symbols:['🌙','⭐','☄️'],names:['луна','звезда','комета'],rules:'Три разных символа в любом порядке дают 30 монет. Три луны дают 75. За остальные сочетания награда не начисляется.',award:picks=>picks.every(n=>n===0)?75:new Set(picks).size===3?30:0}
+  moon:{title:'Лунная ночь',icon:'🌙',tag:'Небесные сочетания',description:'Собери луну, звезду и комету в любом порядке или поймай три луны.',symbols:['🌙','⭐','☄️'],names:['луна','звезда','комета'],rules:'Три разных символа в любом порядке дают 30 монет. Три луны дают 75. За остальные сочетания награда не начисляется.',award:picks=>picks.every(n=>n===0)?75:new Set(picks).size===3?30:0},
+  roulette:{title:'Европейская рулетка',icon:'◉',tag:'Красное или чёрное',description:'Выбери цвет и запусти колесо с числами от 0 до 36.',options:['Красное','Чёрное'],action:'Запустить за 10',rules:'Верный цвет возвращает 20 монет вместе со ставкой. Зелёный ноль означает проигрыш обеих ставок.'},
+  blackjack:{title:'Блэкджек',icon:'🂡',tag:'Карты до 21',description:'Набери больше очков, чем дилер, и не превысь 21.',action:'Раздать за 10',rules:'Туз даёт 1 или 11 очков, картинки — 10. Дилер берёт карты до 17. Победа возвращает 20 монет, ничья — 10. Первые две карты на 21 дают 25 монет, если у дилера тоже нет блэкджека.'},
+  dice:{title:'Кости',icon:'🎲',tag:'Два кубика',description:'Угадай, будет сумма двух кубиков меньше или больше семи.',action:'Бросить за 10',options:['Меньше 7','Больше 7'],rules:'Верный прогноз возвращает 20 монет вместе со ставкой. Семёрка означает проигрыш для обоих вариантов.'}
 };
 let game;
 const key='luckyWorld.cherryClub.balance';
@@ -43,7 +46,7 @@ try {
 } catch {}
 function render(){
   document.querySelector('#balance').textContent=balance.toLocaleString('ru-RU');
-  spin.textContent=balance<10?'Начать заново · 1 000 монет':'Крутить за 10';
+  spin.textContent=balance<10?'Начать заново · 1 000 монет':(game.action||'Крутить за 10');
 }
 function persist(){try{localStorage.setItem(key,String(balance))}catch{}}
 function cherryAward([a,b,c]){
@@ -53,6 +56,7 @@ function cherryAward([a,b,c]){
 spin.addEventListener('click',()=>{
   if(spin.disabled) return;
   if(balance<10){balance=1000;persist();render();result.textContent='Новая игра началась';return}
+  if(!game.symbols){playTable();return}
   const {symbols,names,award}=game;
   const picks=Array.from({length:3},()=>Math.floor(Math.random()*symbols.length));
   const prize=award(picks);
@@ -97,9 +101,83 @@ function selectGame(id){
   document.querySelector('#description').textContent=game.description;
   document.querySelector('.sign').textContent=game.title;
   document.querySelector('#rules').textContent=game.rules;
-  wheels.forEach((wheel,i)=>wheel.textContent=game.symbols[i]);
-  result.textContent='Автомат готов';
+  document.querySelector('.wheels').hidden=!game.symbols;
+  document.querySelector('#table').hidden=Boolean(game.symbols);
+  selection=0;
+  if(game.symbols)wheels.forEach((wheel,i)=>wheel.textContent=game.symbols[i]);
+  else {face.textContent=id==='roulette'?'0 · 32 · 15':id==='dice'?'⚄  ⚁':'♠  ♥  ♦  ♣';tableView()}
+  render();
+  result.textContent=game.symbols?'Автомат готов':'Можно начинать';
 }
-selectGame('cherry');
+const redNumbers=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const face=document.querySelector('#face'),choices=document.querySelector('#choices');
+const ranks=['Т','2','3','4','5','6','7','8','9','10','В','Д','К'];
+let selection=0,hand=null;
+function score(cards){
+  let sum=0,aces=0;
+  for(const card of cards){const rank=card%13;sum+=rank===0?11:Math.min(rank+1,10);if(rank===0)aces++}
+  while(sum>21&&aces>0){sum-=10;aces--}
+  return sum;
+}
+function showCards(cards){return cards.map(c=>ranks[c%13]+'♠♥♦♣'[Math.floor(c/13)]).join('  ')}
+function tableView(){
+  const labels=game.options||[];
+  choices.replaceChildren();
+  labels.forEach((label,i)=>{
+    const b=document.createElement('button');b.textContent=label;
+    b.setAttribute('aria-pressed',String(selection===i));
+    b.onclick=()=>{selection=i;tableView()};choices.append(b);
+  });
+}
+function payout(amount,message){
+  balance+=amount;persist();render();
+  result.textContent=message+' · '+(amount?'Возврат '+amount+' монет':'Ставка проиграна');
+}
+function playTable(){
+  balance-=10;persist();
+  if(game===games.roulette){
+    const number=Math.floor(Math.random()*37),color=number===0?'Зелёное':redNumbers.has(number)?'Красное':'Чёрное';
+    face.textContent=number+' · '+color;
+    payout(color===game.options[selection]?20:0,'Выпало '+number);return;
+  }
+  if(game===games.dice){
+    const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),sum=a+b;
+    face.textContent='⚀⚁⚂⚃⚄⚅'[a-1]+'  '+'⚀⚁⚂⚃⚄⚅'[b-1]+'  =  '+sum;
+    payout((selection===0?sum<7:sum>7)?20:0,'На кубиках '+a+' и '+b);return;
+  }
+  const deck=Array.from({length:52},(_,i)=>i);
+  for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  hand={player:[deck.pop(),deck.pop()],dealer:[deck.pop(),deck.pop()],deck};
+  rememberHand();
+  const p=score(hand.player),d=score(hand.dealer);
+  if(p===21||d===21){endHand(p===d?10:p===21?25:0,p===d?'Ничья':p===21?'Блэкджек!':'Блэкджек у дилера');return}
+  showHand();
+}
+function rememberHand(){try{if(hand)localStorage.setItem(key+'.hand',JSON.stringify(hand));else localStorage.removeItem(key+'.hand')}catch{}}
+function showHand(){
+  face.textContent='Дилер: '+showCards(hand.dealer.slice(0,1))+'  ▧\nТвои карты: '+showCards(hand.player)+' · '+score(hand.player);
+  result.textContent='Твой ход';spin.hidden=true;cards.forEach(b=>b.disabled=true);
+  choices.replaceChildren();
+  for(const [label,take] of [['Ещё карту',true],['Хватит',false]]){
+    const b=document.createElement('button');b.textContent=label;b.onclick=()=>turn(take);choices.append(b)
+  }
+  render();
+}
+function turn(take){
+  if(!hand)return;
+  if(take){hand.player.push(hand.deck.pop());rememberHand();if(score(hand.player)>21){endHand(0,'Перебор');return}if(score(hand.player)<21){showHand();return}}
+  while(score(hand.dealer)<17)hand.dealer.push(hand.deck.pop());
+  const p=score(hand.player),d=score(hand.dealer),win=d>21||p>d;
+  endHand(win?20:p===d?10:0,win?'Ты выиграла':p===d?'Ничья':'Дилер выиграл');
+}
+function endHand(amount,message){
+  face.textContent='Дилер: '+showCards(hand.dealer)+' · '+score(hand.dealer)+'\nТвои карты: '+showCards(hand.player)+' · '+score(hand.player);
+  hand=null;rememberHand();spin.hidden=false;cards.forEach(b=>b.disabled=false);choices.replaceChildren();payout(amount,message);
+}
+
+try {const saved=JSON.parse(localStorage.getItem(key+'.hand'));if(saved&&['player','dealer','deck'].every(k=>Array.isArray(saved[k]))&&new Set([...saved.player,...saved.dealer,...saved.deck]).size===52)hand=saved}catch{}
+selectGame(hand?'blackjack':'cherry');
+if(hand)showHand();
+
 render();
 </script></html>
