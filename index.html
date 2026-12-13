@@ -22,10 +22,10 @@ h2{font:italic 38px Georgia;margin:0;color:#ffe4c4}.cabinet[data-theme="gem"]{ba
 .game[data-game=treasure]{--glow:#6f54cc}
 .game:is([data-game=fortune],[data-game=coin],[data-game=treasure]) span{color:#ffe19b;text-shadow:0 2px 5px #421534}
 #face.art{background:radial-gradient(ellipse,#683464,#210e2c);padding:16px 4px}
-.disc{width:min(168px,100%);aspect-ratio:1;margin:6px auto 0;position:relative;border:5px double #ffe2a3;border-radius:50%;box-shadow:0 4px 12px #120717;background:repeating-conic-gradient(from -22.5deg,#b32f63 0 45deg,#492467 45deg 90deg)}
-.disc b{position:absolute;inset:0;font:700 20px/42px Georgia;transform:rotate(calc(var(--i)*45deg))}
+.disc{width:min(168px,100%);height:168px;margin:6px auto 0;position:relative;border:5px double #ffe2a3;border-radius:50%;box-shadow:0 4px 12px #120717;background:repeating-conic-gradient(from -22.5deg,#b32f63 0 45deg,#492467 45deg 90deg)}
+.disc b{position:absolute;top:0;right:0;bottom:0;left:0;font:700 20px/42px Georgia;transform:rotate(calc(var(--i)*45deg))}
 .disc:after,.medal{display:grid;place-items:center;border-radius:50%;border:4px double #ffefbf;background:linear-gradient(135deg,#e89735,#fff2b6,#d38928);color:#793c21}
-.disc:after{content:'✦';position:absolute;inset:36%}
+.disc:after{content:'✦';position:absolute;top:36%;right:36%;bottom:36%;left:36%}
 .pointer{position:relative}
 .pointer:after{content:'▼';position:absolute;top:-22px;left:50%;transform:translateX(-50%);color:#ffdf8e;text-shadow:0 2px 3px #491436}
 .medal{width:118px;height:118px;margin:8px auto;box-shadow:0 5px #994f23,0 10px 22px #170c20;font:bold 22px Georgia}
@@ -35,13 +35,54 @@ h2{font:italic 38px Georgia;margin:0;color:#ffe4c4}.cabinet[data-theme="gem"]{ba
 #choices button{padding:8px 4px}
 @media(max-width:680px){.games .game{min-height:92px;padding:9px 5px}.game span{margin-bottom:5px}.game strong{font-size:clamp(13px,3.75vw,17px);overflow-wrap:anywhere}.stage{scroll-margin-top:10px}#choices{font-size:14px}}
 </style>
-<header><strong>Lucky World</strong><small>Демо-казино</small></header>
-<main><h1>Игровой зал</h1><div class="games" role="group" aria-label="Выбор игры"></div>
+<style>
+body{background:radial-gradient(ellipse at 0 0,#431942,transparent 470px),#130e20;font-family:Arial,sans-serif}
+header,main{max-width:900px}header{padding:17px 0;border-color:#513052}header strong{color:#ffdb9e;font-size:clamp(19px,5vw,28px)}header strong:before{content:'♛ ';font-style:normal}
+main{padding-top:20px}h1{font:bold 29px Georgia,serif;color:#fff4ef;margin:0 0 12px}
+button,input{touch-action:manipulation}button{color:#fbeeff;background:#34213d;border:1px solid #63405e;border-radius:14px;min-height:44px;padding:6px 12px}
+.tools{display:flex;gap:6px}.tools button{padding:4px 8px;min-width:42px;font-size:18px}
+.wallet{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#6f275d,#421e53);padding:13px 16px;border:1px solid #975276;border-radius:17px;margin-bottom:19px}
+.wallet b{font-size:23px;color:#ffe2a0}.wallet small{display:block;font-size:12px;margin-bottom:3px}.wallet button{font-size:13px;background:#2f163c90;border-color:#935882}
+nav{display:flex;gap:6px;overflow:auto;margin-bottom:15px}nav button{font-size:14px;flex:1;padding:6px;white-space:nowrap}nav [aria-pressed=true],.tools [aria-pressed=true]{background:#ffca8c;color:#361735;font-weight:bold}
+.games{gap:13px}article{position:relative;min-width:0}
+.games .game{display:block;width:100%;padding:0;text-align:center;border-radius:19px;min-height:0;background:#251730;border-color:#583351;box-shadow:0 5px 13px #08051150}
+.game:before{display:none}.game[aria-pressed=true]{border-color:#ffcb88;box-shadow:0 0 0 1px #ffcb88}
+.game svg{width:100%;display:block;height:auto}
+.games .game strong{font:bold clamp(14px,2vw,19px) Arial,sans-serif;line-height:1.17;min-height:52px;display:flex;align-items:center;justify-content:center;padding:6px 8px;color:#fff2f9;overflow-wrap:normal}
+.fav{position:absolute;right:1px;top:1px;border:0;background:transparent;width:44px;height:44px;color:white;font:24px Arial;padding:0;display:grid;place-items:center}
+.fav:before{content:'♡';background:#130923a8;border-radius:50%;width:33px;line-height:33px}.fav[aria-pressed=true]:before{content:'♥';color:#ff80ad}
+#account,#log{padding:19px;background:#251830;border:1px solid #603750;border-radius:20px}
+input{font:inherit;background:#180e21;border:1px solid #aa688c;color:white;max-width:100%;padding:10px;border-radius:9px}
+#avatars{display:flex;gap:7px;margin:12px 0}#avatars button{font-size:21px;flex:1;padding:6px 1px}#avatars [aria-pressed=true]{border-color:gold}
+#account label{display:block;padding:10px 0}#account input[type=checkbox]{width:21px;height:21px;vertical-align:middle;accent-color:#d24890}
+#save,#return{color:#ffdfaa;font-weight:bold}
+#list div{padding:14px 0;line-height:1.6;border-bottom:1px solid #513052;font-size:14px}#list small{display:block;color:#e6bed7}#list b{float:right;color:#ffe2a0}#clear{margin-top:16px}
+#return{margin-bottom:16px}.stage{border:none;padding-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+#result{line-height:1.5;white-space:pre-line}button:disabled{opacity:.55}footer{font-size:12px;color:#d1afcd;text-align:center;padding:20px 0}
+#warning{color:#ffcb88}#face{font-size:20px;overflow-wrap:anywhere}
+@media(max-width:680px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cabinet{padding:17px 13px}.game svg{height:auto}.games .game strong{font-size:clamp(13px,3.8vw,16px);min-height:49px}h2{font-size:26px}nav button{font-size:13px}.wheel{font-size:40px}}
+@media(max-width:355px){header strong:before{display:none}nav{gap:4px}nav button{font-size:12px;padding:3px}.games .game strong{padding:5px 3px}.wallet{padding:11px}.wallet button{padding:6px}.tools button{min-width:39px}}
+</style>
+<style>nav button+button,.tools button+button,#avatars button+button,#choices button+button{margin-left:5px}nav,.tools,#avatars,#choices{gap:0}*::-webkit-scrollbar{width:0;height:0}</style><header><strong>Lucky World</strong><div class="tools"><button id="audio" aria-label="Звук" title="Звук">♫</button><button id="user" aria-label="Личный кабинет" title="Личный кабинет">👑</button></div></header>
+<main>
+<div class="wallet"><div><small>Демо-монеты</small><b id="money"></b></div><button id="profile">Мой кабинет</button></div>
+<p id="warning" hidden>Сохранение недоступно. Данные действуют до закрытия страницы.</p>
+<nav><button id="all">Все игры</button><button id="likes">Избранное</button><button id="past">История</button></nav>
+<section id="account" hidden><h2>Мой кабинет</h2><p id="stats"></p>
+<form id="settings"><label for="nickname">Имя игрока</label><input id="nickname" maxlength="22" autocomplete="off" placeholder="Гость">
+<div id="avatars" role="group" aria-label="Аватар"></div>
+<button id="save">Сохранить профиль</button> <span id="saved" role="status"></span></form>
+<label><input id="sound" type="checkbox"> Звуковые эффекты</label>
+<label><input id="quiet" type="checkbox"> Без анимации</label>
+<p>Имя, настройки, баланс и история хранятся только в этом браузере. Очистка данных сайта удалит их. Пароль не нужен.</p></section>
+<section id="log" hidden><h2>История раундов</h2><p>Последние 30 раундов. Итог учитывает стоимость игры.</p><div id="list"></div><button id="clear">Очистить историю</button></section>
+<section id="hall"><h1>Игровой зал</h1><p id="empty" hidden>Нажми на сердечко на обложке, чтобы добавить игру в избранное.</p><div class="games" role="group" aria-label="Выбор игры"></div></section>
+<section id="room" hidden><button id="return">‹ К играм</button>
 <div class="stage"><section><h2 id="title"></h2><p id="description"></p></section><section class="cabinet" aria-label="Игровая зона"><div class="sign" aria-hidden="true"></div>
 <div class="wheels" aria-label="Барабаны"><span class="wheel">🍒</span><span class="wheel">7</span><span class="wheel">🍋</span></div>
 <div id="table" hidden><div id="face"></div><div id="choices"></div></div><div class="readout"><span>Демо-монеты</span><b id="balance"></b></div>
 <button id="spin" type="button">Крутить за 10</button><p id="result" role="status">Автомат готов</p>
-<details><summary>Правила игры</summary><p id="rules"></p><p>Раунд стоит 10 демо-монет. Баланс общий для всех игр. Когда останется меньше 10 монет, можно бесплатно начать заново. Покупок и денежных выплат нет.</p></details></section></div></main>
+<details><summary>Правила игры</summary><p id="rules"></p><p>Раунд стоит 10 демо-монет. Баланс общий для всех игр. Когда останется меньше 10 монет, можно бесплатно начать заново. Покупок и денежных выплат нет.</p></details></section></div></section><footer>Деморежим · Монеты нельзя купить или вывести</footer></main>
 <script>
 
 const games={
@@ -55,7 +96,7 @@ const games={
   coin:{title:'Орёл или решка',icon:'◈',tag:'Бросок монеты',description:'Выбери сторону золотой монеты и подбрось её.',options:['Орёл','Решка'],action:'Подбросить за 10',rules:'У каждой стороны равные шансы. Верный выбор возвращает 20 монет вместе со ставкой.'},
   treasure:{title:'Три сундука',icon:'🗝️',tag:'Поиск сокровищ',description:'Выбери сундук. В одном из трёх спрятан алмаз.',options:['Левый','Средний','Правый'],action:'Открыть за 10',rules:'В каждом раунде алмаз случайно попадает в один из трёх сундуков. Найденный алмаз возвращает 30 монет вместе со ставкой.'}
 };
-let game;
+let game=games.cherry;
 const key='luckyWorld.cherryClub.balance';
 const spin=document.querySelector('#spin');
 const wheels=[...document.querySelectorAll('.wheel')];
@@ -66,28 +107,156 @@ try {
   if(saved!==null && /^\d+$/.test(saved) && Number.isSafeInteger(Number(saved))) balance=Number(saved);
 } catch {}
 function render(){
+  el('money').textContent=balance.toLocaleString('ru-RU');
+  el('user').textContent=icons[state.avatar];
+  el('profile').textContent=state.nickname==='Гость'?'Мой кабинет':Array.from(state.nickname).slice(0,12).join('');
+  el('sound').checked=state.sound;el('quiet').checked=state.quiet;
+  el('audio').setAttribute('aria-pressed',String(state.sound));
+  el('audio').textContent=state.sound?'♫':'♪';
+
   document.querySelector('#balance').textContent=balance.toLocaleString('ru-RU');
   spin.textContent=balance<10?'Начать заново · 1 000 монет':(game.action||'Крутить за 10');
 }
-function persist(){try{localStorage.setItem(key,String(balance))}catch{}}
+function cover(id){
+ const [a,b,art]={
+ cherry:['#fa536d','#630f41','<path d="M91 98 Q103 45 148 29 Q186 55 163 106" fill="none" stroke="#86db76" stroke-width="7"/><path d="M151 30Q117 2 83 40Q118 64 151 30" fill="#8ae571"/><circle cx="90" cy="103" r="35" fill="url(#ruby)"/><circle cx="166" cy="111" r="34" fill="url(#ruby)"/>'],
+ gem:['#258cd6','#1a1958','<path d="M52 69L90 30H170L208 69L130 144Z" fill="#6edfff"/><path d="M52 69H208L130 144Z" fill="#1679ee"/><path d="M92 69L130 144L168 69Z" fill="#69e6ff"/><path d="M52 69L90 30L92 69L130 30L168 69L170 30L208 69" fill="#dcffff"/>'],
+ moon:['#9964f1','#291451','<path d="M149 23A60 60 0 1 0 192 99A51 51 0 0 1 149 23" fill="url(#gold)"/><path d="M165 37L173 57L194 60L178 74L181 94L165 82L147 94L152 74L136 60L158 57Z" fill="#fff3bd"/>'],
+ roulette:['#198874','#10273a',disc(18,['#cf2852','#24162f'],'#fbc05e')+'<circle cx="169" cy="57" r="8" fill="white"/>'],
+ blackjack:['#dc8544','#621e39',[-21,16].map((r,i)=>'<g transform="rotate('+r+' 130 130)"><rect x="91" y="26" rx="9" width="78" height="110" fill="#fff1db" stroke="#b58360" stroke-width="3"/><text x="130" y="100" font-size="54" text-anchor="middle" fill="'+(i?'#c11d4b':'#161632')+'">'+(i?'♥':'♠')+'</text><text x="99" y="49" font-size="19" fill="#291331">A</text></g>').join('')],
+ dice:['#468af6','#281952',[[88,74,-20,[1,3,5,7,9]],[165,100,16,[1,2,3,7,8,9]]].map(([x,y,r,pts])=>'<g transform="translate('+x+' '+y+') rotate('+r+')"><rect x="-37" y="-33" width="74" height="76" rx="15" fill="#9485c9"/><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff2e7"/>'+pts.map(n=>'<circle cx="'+(Math.floor((n-1)/3)-1)*21+'" cy="'+((n-1)%3-1)*21+'" r="6" fill="#372562"/>').join('')+'</g>').join('')],
+ fortune:['#ed5bae','#531060',disc(12,['#ffbd58','#9f2166','#7447d8','#f36986'],'#ffefab')+'<path d="M116 12H144L130 42Z" fill="#fff2bb"/>'],
+ coin:['#ea8c33','#71283b','<circle cx="130" cy="85" r="59" fill="url(#gold)" stroke="#ffe1a0" stroke-width="5"/><circle cx="130" cy="85" r="48" fill="none" stroke="#ac561b" stroke-width="3"/><path d="M96 68L115 82L130 55L145 82L164 68L154 108H106Z" fill="#9e451a"/>'],
+ treasure:['#945ade','#2c174b','<rect x="62" y="43" width="136" height="90" rx="20" fill="url(#ruby)" stroke="url(#gold)" stroke-width="8"/><path d="M62 83H198M86 44V132M174 44V132" stroke="#ffc668" stroke-width="9"/><rect x="113" y="72" width="34" height="34" rx="6" fill="url(#gold)"/><circle cx="130" cy="87" r="6" fill="#531843"/>']
+ }[id];
+ const svg='<svg aria-hidden="true" viewBox="0 0 260 164"><defs><radialGradient id="bg"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></radialGradient><radialGradient id="ruby" cx=".3" cy=".25" r=".8"><stop stop-color="#ffe5ed"/><stop offset=".22" stop-color="#ff3154"/><stop offset="1" stop-color="#970527"/></radialGradient><linearGradient id="gold" x2=".65" y2="1"><stop stop-color="#f89b25"/><stop offset=".45" stop-color="#fff1a6"/><stop offset="1" stop-color="#eba02b"/></linearGradient></defs><rect width="260" height="164" fill="url(#bg)"/>'+Array.from({length:24},(_,i)=>'<path d="M130 85L110 -100H150Z" fill="#fff" opacity=".04" transform="rotate('+i*15+' 130 85)"/>').join('')+art+[[31,62],[53,29],[213,116],[223,87],[41,131]].map(([x,y],i)=>'<path transform="translate('+x+' '+y+') scale('+(i%2?.55:1)+')" fill="#fff6cc" d="M0 -13L3 -3L11 0L3 3L0 13L-3 3L-11 0L-3 -3Z"/>').join('')+'</svg>';
+ return svg.replace(/(id="|#)(gold|ruby|bg)/g,'$1'+id+'-$2')
+}
+function disc(n,colors,center){
+ let s='<circle cx="130" cy="84" r="64" fill="url(#gold)"/>';
+ for(let i=0;i<n;i++){
+ const ang=2*Math.PI/n;
+ s+='<path transform="rotate('+i*360/n+' 130 84)" d="M130 84V28A56 56 0 0 1 '+(130+56*Math.sin(ang))+' '+(84-56*Math.cos(ang))+'Z" fill="'+colors[i%colors.length]+'" stroke="#ffe1a0"/>'
+ }
+ return s+'<circle cx="130" cy="84" r="21" fill="'+center+'"/><circle cx="130" cy="84" r="13" fill="url(#gold)"/>'
+}
+const el=id=>document.getElementById(id);
+const icons=['👑','💎','🌙','🍒','⭐'];
+let state={nickname:'Гость',avatar:0,sound:false,quiet:false,favs:[],rows:[],total:0,net:0};
+let hand=null,selection=0,tab='all',ctx,draft=0;
+try{
+ const stored=JSON.parse(localStorage.getItem(key+'.v3'));
+ if(stored && Array.isArray(stored.rows)&&Array.isArray(stored.favs)&&Number.isSafeInteger(stored.balance)){
+   Object.assign(state,stored);balance=stored.balance;hand=stored.hand;
+ }else{
+   const old=JSON.parse(localStorage.getItem(key+'.hand'));
+   if(old&&['player','dealer','deck'].every(k=>Array.isArray(old[k]))&&new Set([...old.player,...old.dealer,...old.deck]).size===52)hand=old;
+ }
+}catch{el('warning').hidden=false}
+function persist(){
+ try{localStorage.setItem(key+'.v3',JSON.stringify({...state,balance,hand}))}catch{el('warning').hidden=false}
+}
+function tone(freq=490){
+ if(!state.sound)return;
+ try{
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+ if(ctx.state==='suspended')ctx.resume();
+ const osc=ctx.createOscillator(),gain=ctx.createGain(),now=ctx.currentTime;
+ osc.frequency.value=freq;gain.gain.setValueAtTime(.045,now);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+.22);
+ osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(now+.23)
+ }catch{el('saved').textContent='Звук недоступен'}
+}
+function toggleSound(){
+ state.sound=!state.sound;persist();render();tone()
+}
+el('audio').onclick=el('sound').onchange=toggleSound;
+el('quiet').onchange=()=>{state.quiet=el('quiet').checked;persist()};
+function signed(n){return n>0?'+'+n:String(n)}
+function avatars(){
+ el('avatars').textContent='';
+ icons.forEach((icon,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=icon;
+  b.setAttribute('aria-pressed',String(i===draft));b.onclick=()=>{draft=i;avatars();el('saved').textContent=''};el('avatars').append(b)
+ })
+}
+el('settings').onsubmit=e=>{
+ e.preventDefault();state.nickname=el('nickname').value.trim()||'Гость';state.avatar=draft;
+ persist();render();el('saved').textContent='Сохранено';tone()
+}
+function historyView(){
+ const list=el('list');list.textContent='';
+ el('clear').hidden=!state.rows.length;el('clear').textContent='Очистить историю';
+ if(!state.rows.length)list.textContent='Здесь появятся результаты завершённых раундов.';
+ for(const r of state.rows){
+  const row=document.createElement('div');
+  for(const [tag,txt] of [['b',signed(r.amount-10)],['strong',r.name],['small',new Date(r.time).toLocaleString('ru-RU')+' · '+r.message],['small','Расход 10 · Возврат '+r.amount+' · Баланс '+r.after]]){
+   const node=document.createElement(tag);node.textContent=txt;row.append(node)
+  }
+  list.append(row)
+ }
+}
+el('clear').onclick=()=>{
+ if(el('clear').textContent!=='Подтвердить удаление'){el('clear').textContent='Подтвердить удаление';return}
+ state.rows=[];persist();historyView()
+}
+function navigate(where){
+ if(where==='likes'||where==='all')tab=where;
+ for(const id of ['account','room','log','hall'])el(id).hidden=!(where===id||id==='hall'&&['likes','all'].includes(where));
+ for(const id of ['all','likes','past'])el(id).setAttribute('aria-pressed',String(id===where||id==='past'&&where==='log'));
+ if(where==='log')historyView();
+ if(where==='account'){
+  draft=state.avatar;avatars();el('nickname').value=state.nickname;el('saved').textContent='';
+  el('stats').textContent='Раундов — '+state.total+' · Итог '+signed(state.net)+' монет · В избранном — '+state.favs.length
+ }
+ if(where==='all'||where==='likes')refresh();
+ window.scrollTo(0,0)
+}
+function refresh(){
+ el('empty').hidden=tab!=='likes'||state.favs.length>0;
+ el('hall').querySelector('h1').textContent=tab==='all'?'Игровой зал':'Избранное';
+ for(const card of cards){
+  const on=state.favs.includes(card.dataset.game);
+  card.parentElement.hidden=tab==='likes'&&!on;
+  const heart=card.nextElementSibling;
+  heart.setAttribute('aria-pressed',String(on));
+  heart.setAttribute('aria-label',(on?'Убрать из избранного — ':'В избранное — ')+games[card.dataset.game].title)
+ }
+}
+el('profile').onclick=el('user').onclick=()=>navigate('account');
+el('all').onclick=()=>navigate('all');el('likes').onclick=()=>navigate('likes');
+el('past').onclick=()=>navigate('log');el('return').onclick=()=>navigate(tab);
+function lock(on){
+ for(const id of ['profile','user','all','likes','past','return'])el(id).disabled=on;
+}
+function settle(amount,message){
+ balance+=amount;state.total++;state.net+=amount-10;
+ state.rows.unshift({name:game.title,time:Date.now(),message,amount,after:balance});
+ state.rows.length=Math.min(30,state.rows.length);persist()
+}
+function outcomeText(amount,message){
+ result.textContent=message+'\nРасход 10 · Возврат '+amount+' · Итог '+signed(amount-10);
+ tone(amount>10?740:350);render();lock(false)
+}
 function cherryAward([a,b,c]){
   if(a===b && b===c) return a===3?100:50;
   return a===b || b===c || a===c?12:0;
 }
 spin.addEventListener('click',()=>{
-  if(spin.disabled) return;
+  if(spin.disabled||hand) return;
   if(balance<10){balance=1000;persist();render();result.textContent='Новая игра началась';return}
-  if(!game.symbols){playTable();return}
+  tone(440);lock(true);if(!game.symbols){playTable();return}
   const {symbols,names,award}=game;
   const picks=Array.from({length:3},()=>Math.floor(Math.random()*symbols.length));
   const prize=award(picks);
-  balance+=prize-10;
-  persist();
+  balance-=10;
+  const message=picks.map(n=>names[n]).join(', ');
+  settle(prize,message);
   spin.disabled=true;
   cards.forEach(card=>card.disabled=true);
   document.querySelector('.wheels').classList.add('busy');
   result.textContent='Барабаны вращаются…';
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce=state.quiet||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   wheels.forEach((wheel,i)=>{
     wheel.classList.add('moving');
     let frame=i;
@@ -99,7 +268,7 @@ spin.addEventListener('click',()=>{
     if(i===2){
       document.querySelector('.wheels').classList.remove('busy');
       render();spin.disabled=false;cards.forEach(card=>card.disabled=false);
-      result.textContent=picks.map(n=>names[n]).join(', ')+' · '+(prize?'Награда +'+prize:'Без награды');
+      outcomeText(prize,message);
     }
   },reduce?0:420+i*220);});
 });
@@ -109,12 +278,15 @@ const cards=Object.entries(games).map(([id,item])=>{
   button.type='button';
   button.className='game';
   button.dataset.game=id;
-  button.innerHTML='<span aria-hidden="true">'+item.icon+'</span><strong>'+item.title+'</strong><small>'+item.tag+'</small>';
-  button.addEventListener('click',()=>{
-    selectGame(id);
-    if(matchMedia('(max-width:680px)').matches)document.querySelector('.stage').scrollIntoView({block:'start'});
-  });
-  group.append(button);
+  button.innerHTML=cover(id)+'<strong>'+item.title+'</strong>';
+  button.onclick=()=>{selectGame(id);navigate('room');tone()};
+  const wrap=document.createElement('article'),heart=document.createElement('button');
+  heart.className='fav';
+  heart.onclick=()=>{
+    state.favs=state.favs.includes(id)?state.favs.filter(x=>x!==id):[...state.favs,id];
+    persist();refresh();tone(610)
+  };
+  wrap.append(button,heart);group.append(wrap);
   return button;
 });
 function selectGame(id){
@@ -137,7 +309,7 @@ function selectGame(id){
 const redNumbers=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const face=document.querySelector('#face'),choices=document.querySelector('#choices');
 const ranks=['Т','2','3','4','5','6','7','8','9','10','В','Д','К'];
-let selection=0,hand=null;
+
 function score(cards){
   let sum=0,aces=0;
   for(const card of cards){const rank=card%13;sum+=rank===0?11:Math.min(rank+1,10);if(rank===0)aces++}
@@ -147,7 +319,7 @@ function score(cards){
 function showCards(cards){return cards.map(c=>ranks[c%13]+'♠♥♦♣'[Math.floor(c/13)]).join('  ')}
 function tableView(){
   const labels=game.options||[];
-  choices.replaceChildren();
+  choices.textContent='';
   labels.forEach((label,i)=>{
     const b=document.createElement('button');b.textContent=label;
     b.setAttribute('aria-pressed',String(selection===i));
@@ -160,10 +332,8 @@ function tableView(){
   });
 }
 function payout(amount,message){
-  balance+=amount;persist();render();
-  result.textContent=message+' · '+(amount?'Возврат '+amount+' монет':'Ставка проиграна');
+  settle(amount,message);outcomeText(amount,message)
 }
-
 const sectors=[0,10,0,20,0,10,0,40];
 function isNewGame(){return [games.fortune,games.coin,games.treasure].includes(game)}
 function drawGame(outcome){
@@ -181,6 +351,7 @@ async function playNewGame(){
   const outcome=Math.floor(Math.random()*(wheel?8:coin?2:3));
   const amount=wheel?sectors[outcome]:outcome===selection?(coin?20:30):0;
   const message=wheel?'Сектор '+amount:coin?'Выпало · '+game.options[outcome]:'Алмаз в сундуке №'+(outcome+1);
+  balance-=10;settle(amount,message);
   const controls=[spin,...cards,...choices.children];
   controls.forEach(b=>b.disabled=true);
   result.textContent=wheel?'Колесо вращается…':coin?'Монета в воздухе…':'Открываем сундуки…';
@@ -188,18 +359,17 @@ async function playNewGame(){
   const start=target.style.transform||'none';
   const frames=wheel?[start,'rotate('+(1080-45*outcome)+'deg)']:coin?['none','translateY(-12px) rotateX(540deg)','rotateX(990deg)']:['none','translateY(-10px)','none'];
   try{
-    if(!matchMedia('(prefers-reduced-motion:reduce)').matches && target.animate)
+    if(!state.quiet&&!matchMedia('(prefers-reduced-motion:reduce)').matches && target.animate)
       await target.animate({transform:frames},{duration:wheel?1650:650,easing:'ease-out'}).finished;
   }finally{
     drawGame(outcome);
-    balance-=10;
-    payout(amount,message);
+    outcomeText(amount,message);
     controls.forEach(b=>b.disabled=false);
   }
 }
 function playTable(){
   if(isNewGame())return playNewGame();
-  balance-=10;persist();
+  balance-=10;
   if(game===games.roulette){
     const number=Math.floor(Math.random()*37),color=number===0?'Зелёное':redNumbers.has(number)?'Красное':'Чёрное';
     face.textContent=number+' · '+color;
@@ -213,16 +383,15 @@ function playTable(){
   const deck=Array.from({length:52},(_,i)=>i);
   for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
   hand={player:[deck.pop(),deck.pop()],dealer:[deck.pop(),deck.pop()],deck};
-  rememberHand();
   const p=score(hand.player),d=score(hand.dealer);
   if(p===21||d===21){endHand(p===d?10:p===21?25:0,p===d?'Ничья':p===21?'Блэкджек!':'Блэкджек у дилера');return}
-  showHand();
+  rememberHand();showHand();
 }
-function rememberHand(){try{if(hand)localStorage.setItem(key+'.hand',JSON.stringify(hand));else localStorage.removeItem(key+'.hand')}catch{}}
+function rememberHand(){persist()}
 function showHand(){
   face.textContent='Дилер: '+showCards(hand.dealer.slice(0,1))+'  ▧\nТвои карты: '+showCards(hand.player)+' · '+score(hand.player);
   result.textContent='Твой ход';spin.hidden=true;cards.forEach(b=>b.disabled=true);
-  choices.replaceChildren();
+  choices.textContent='';
   for(const [label,take] of [['Ещё карту',true],['Хватит',false]]){
     const b=document.createElement('button');b.textContent=label;b.onclick=()=>turn(take);choices.append(b)
   }
@@ -237,13 +406,12 @@ function turn(take){
 }
 function endHand(amount,message){
   face.textContent='Дилер: '+showCards(hand.dealer)+' · '+score(hand.dealer)+'\nТвои карты: '+showCards(hand.player)+' · '+score(hand.player);
-  hand=null;rememberHand();spin.hidden=false;cards.forEach(b=>b.disabled=false);choices.replaceChildren();payout(amount,message);
+  hand=null;spin.hidden=false;cards.forEach(b=>b.disabled=false);choices.textContent='';payout(amount,message);
 }
 
-try {const saved=JSON.parse(localStorage.getItem(key+'.hand'));if(saved&&['player','dealer','deck'].every(k=>Array.isArray(saved[k]))&&new Set([...saved.player,...saved.dealer,...saved.deck]).size===52)hand=saved}catch{}
-selectGame(hand?'blackjack':'cherry');
-if(hand)showHand();
-
 render();
+if(hand){
+  selectGame('blackjack');navigate('room');lock(true);showHand();result.textContent='Раздача восстановлена · Твой ход'
+}else navigate('all');
 </script></html>
 
